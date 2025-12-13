@@ -1,0 +1,93 @@
+% Course Notes - PDF Preamble
+% Fonts and title styling
+\usepackage{anyfontsize}
+\newcommand\titleFontSize{\fontsize{50pt}{55pt}\selectfont}
+\usepackage{marginnote}
+\renewcommand*{\marginfont}{\scriptsize\itshape}
+\setkomafont{part}{\titleFontSize\bfseries} 
+\setkomafont{title}{\titleFontSize\bfseries\sffamily\scshape}
+
+% Theorem environments
+\usepackage{amsthm}
+\usepackage{tcolorbox}
+\tcbuselibrary{theorems, skins, breakable}
+
+% Colors matching HTML styles
+\definecolor{theoremblue}{HTML}{347dec}
+\definecolor{definitiongreen}{HTML}{28a745}
+\definecolor{exampleteal}{HTML}{17a2b8}
+\definecolor{exerciseyellow}{HTML}{ffc107}
+\definecolor{lemmapurple}{HTML}{9c5ebb}
+\definecolor{corollaryorange}{HTML}{fd7e14}
+\definecolor{proofgray}{HTML}{bdbdbd}
+
+% Base theorem style
+\tcbset{
+    theorembase/.style={
+        enhanced,
+        breakable,
+        sharp corners,
+        boxrule=0pt,
+        frame hidden,
+        borderline west={3pt}{0pt}{#1},
+        colback=black!3,
+        coltitle=black,
+        fonttitle=\bfseries,
+        before skip=1em,
+        after skip=1em,
+        left=1em,
+        right=1em,
+        top=0.5em,
+        bottom=0.5em,
+    }
+}
+
+% Theorem environments
+\newtcbtheorem[number within=section]{theorem}{Theorem}{theorembase=theoremblue}{thm}
+\newtcbtheorem[number within=section]{definition}{Definition}{theorembase=definitiongreen}{def}
+\newtcbtheorem[number within=section]{lemma}{Lemma}{theorembase=lemmapurple}{lem}
+\newtcbtheorem[number within=section]{proposition}{Proposition}{theorembase=theoremblue}{prp}
+\newtcbtheorem[number within=section]{corollary}{Corollary}{theorembase=corollaryorange}{cor}
+\newtcbtheorem[number within=section]{example}{Example}{theorembase=exampleteal}{exm}
+\newtcbtheorem[number within=section]{exercise}{Exercise}{theorembase=exerciseyellow}{exr}
+\newtcbtheorem[number within=section]{remark}{Remark}{theorembase=proofgray}{rem}
+
+% Proof environment
+\renewenvironment{proof}[1][\proofname]{%
+    \par\noindent
+    \begin{tcolorbox}[
+        enhanced,
+        breakable,
+        sharp corners,
+        boxrule=0pt,
+        frame hidden,
+        borderline west={2pt}{0pt}{proofgray},
+        colback=white,
+        left=0.5em,
+        right=0.5em,
+        top=0.2em,
+        bottom=0.2em,
+    ]
+    \textit{#1.}
+}{%
+    \hfill$\square$
+    \end{tcolorbox}
+}
+
+% tikz-cd support
+\usepackage{tikz-cd}
+\usetikzlibrary{calc}
+\usetikzlibrary{decorations.pathmorphing}
+
+% Quiver curved arrow support
+\tikzset{curve/.style={settings={#1},to path={(\tikztostart)
+    .. controls ($(\tikztostart)!\pv{pos}!(\tikztotarget)!\pv{height}!270:(\tikztotarget)$)
+    and ($(\tikztostart)!1-\pv{pos}!(\tikztotarget)!\pv{height}!270:(\tikztotarget)$)
+    .. (\tikztotarget)\tikztonodes}},
+    settings/.code={\tikzset{quiver/.cd,#1}
+        \def\pv##1{\pgfkeysvalueof{/tikz/quiver/##1}}},
+    quiver/.cd,pos/.initial=0.35,height/.initial=0}
+\tikzset{tail reversed/.code={\pgfsetarrowsstart{tikzcd to}}}
+\tikzset{2tail/.code={\pgfsetarrowsstart{Implies[reversed]}}}
+\tikzset{2tail reversed/.code={\pgfsetarrowsstart{Implies}}}
+\tikzset{no body/.style={/tikz/dash pattern=on 0 off 1mm}}
