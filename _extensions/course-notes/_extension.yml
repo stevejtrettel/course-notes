@@ -22,4 +22,10 @@ contributes:
       toc-depth: 2
       include-in-header:
         - preamble.tex
+      geometry:
+        - letterpaper
+        - left=1.5in
+        - right=1.5in
+        - top=1.25in
+        - bottom=1.25in
       keep-tex: true
