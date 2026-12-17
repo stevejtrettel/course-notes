@@ -15,7 +15,12 @@ contributes:
       citations-hover: true
       footnotes-hover: true
       callout-icon: false
+
     pdf:
+      pdf-engine: xelatex
+      mainfont: "Libertinus Serif"
+      sansfont: "Libertinus Sans"
+      monofont: "JetBrains Mono"
       documentclass: scrbook
       fontfamily: libertinus
       fontsize: 10pt
